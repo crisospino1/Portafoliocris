@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crisleidy Ospino — Comunicación estratégica, contenidos e IA aplicada</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F3ECE2',
+            warmwhite: '#FFFCF8',
+            peach: '#E8B8A2',
+            terracotta: '#B85D43',
+            terracottadark: '#994832',
+            sage: '#B8CCC0',
+            sagedark: '#4E6E5D',
+            sky: '#C4D9DE',
+            skydark: '#3D5E66',
+            butter: '#F2E8CF',
+            graphite: '#2A2623',
+            muted: '#5F5852',
+            line: '#E4DBD0',
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2A2623;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Superficie tipo espejo perlado para los stickers */
+    .mirror-board {
+      background: linear-gradient(135deg, #F8F4EE 0%, #ECE6DE 48%, #F4EFE9 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                  0 24px 48px -28px rgba(42, 38, 35, 0.14);
+    }
+
+    /* Efecto reflejo diagonal sutil en el espejo */
+    .mirror-sheen {
+      background: linear-gradient(
+        118deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.42) 32%,
+        rgba(255, 255, 255, 0.12) 44%,
+        transparent 58%
+      );
+    }
+
+    /* Stickers interactivos con rotación y elevación suave */
+    .sticker {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 22px -10px rgba(42, 38, 35, 0.18),
+                  0 2px 4px rgba(42, 38, 35, 0.06);
+    }
+    .sticker:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.04) !important;
+      box-shadow: 0 18px 30px -12px rgba(42, 38, 35, 0.22);
+    }
+
+    /* Tarjetas suaves */
+    .editorial-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -18px rgba(42, 38, 35, 0.14);
+    }
+
+    /* Zoom suave en galerías */
+    .photo-frame img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Animación modal lightbox */
+    @keyframes fadeZoom {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .lightbox-panel {
+      animation: fadeZoom 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-graphite selection:bg-peach/50 selection:text-graphite">
+
+  <!-- 1. Header / Navegación fija y limpia -->
+  <header class="sticky top-0 z-40 w-full border-b border-line/80 bg-cream/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#inicio" class="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-graphite sm:text-xl">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-terracotta transition-transform group-hover:scale-125"></span>
+        <span>Crisleidy Ospino</span>
+      </a>
+
+      <!-- Navegación escritorio -->
+      <nav class="hidden items-center gap-6 text-sm font-medium text-muted lg:flex" aria-label="Navegación principal">
+        <a href="#sobre-mi" class="transition-colors hover:text-terracotta">Sobre mí</a>
+        <a href="#corporativa" class="transition-colors hover:text-terracotta">Redacción Corporativa</a>
+        <a href="#proyectos" class="transition-colors hover:text-terracotta">Proyectos</a>
+        <a href="#enfoque" class="transition-colors hover:text-terracotta">Enfoque</a>
+        <a href="#contacto" class="transition-colors hover:text-terracotta">Contacto</a>
+        <a
+          href="mailto:crisleidyo@gmail.com"
+          class="rounded-full bg-terracotta px-5 py-2 text-xs font-semibold tracking-wide text-warmwhite transition-all hover:bg-terracottadark"
+        >
+          crisleidyo@gmail.com
+        </a>
+      </nav>
+
+      <!-- Botón menú móvil -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="inline-flex items-center justify-center rounded-full border border-line bg-warmwhite p-2 text-graphite lg:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden border-t border-line bg-cream px-5 py-4 lg:hidden">
+      <div class="flex flex-col gap-1.5 text-sm font-medium text-graphite">
+        <a href="#sobre-mi" class="mobile-link rounded-2xl px-3 py-2.5 hover:bg-sand">Sobre mí</a>
+        <a href="#corporativa" class="mobile-link rounded-2xl px-3 py-2.5 hover:bg-sand">Redacción Corporativa</a>
+        <a href="#proyectos" class="mobile-link rounded-2xl px-3 py-2.5 hover:bg-sand">Proyectos</a>
+        <a href="#enfoque" class="mobile-link rounded-2xl px-3 py-2.5 hover:bg-sand">Enfoque</a>
+        <a href="#contacto" class="mobile-link rounded-2xl px-3 py-2.5 hover:bg-sand">Contacto</a>
+        <a
+          href="mailto:crisleidyo@gmail.com"
+          class="mobile-link mt-2 rounded-full bg-terracotta px-4 py-2.5 text-center text-xs font-semibold text-warmwhite"
+        >
+          crisleidyo@gmail.com
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- 2. Hero Editorial -->
+    <section class="border-b border-line/80">
+      <div class="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-18">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Texto principal -->
+          <div class="lg:col-span-7">
+            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-sage/80 bg-sage/25 px-4 py-1.5 text-xs font-semibold text-sagedark">
+              Comunicación estratégica · Contenidos · IA aplicada
+            </div>
+
+            <h1 class="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-graphite sm:text-5xl lg:text-[3.5rem]">
+              Escribo para que las marcas suenen como
+              <span class="italic font-normal text-terracotta">realmente son.</span>
+            </h1>
+
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg sm:leading-relaxed">
+              Combino estrategia editorial, producción multimedia e inteligencia artificial aplicada a contenidos. Me gusta ordenar ideas, cuidar el tono y convertir lo complejo en mensajes claros, cercanos y honestos.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#proyectos"
+                class="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-warmwhite transition-all hover:bg-terracottadark"
+              >
+                Ver mi trabajo
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a
+                href="mailto:crisleidyo@gmail.com"
+                class="inline-flex items-center gap-2 rounded-full border border-graphite/20 bg-warmwhite px-6 py-3.5 text-sm font-semibold text-graphite transition-all hover:border-terracotta hover:text-terracotta"
+              >
+                Hablemos
+              </a>
+            </div>
+          </div>
+
+          <!-- Retrato protagonista de Crisleidy -->
+          <div class="lg:col-span-5">
+            <div class="mx-auto max-w-sm lg:ml-auto lg:mr-0">
+              <div class="photo-frame overflow-hidden rounded-[2rem] border border-line bg-sand p-2.5 shadow-sm">
+                <div class="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-butter/60">
+                  <img
+                    src="hero-mural.jpg"
+                    alt="Crisleidy Ospino frente a un mural colorido en Valencia, España"
+                    class="h-full w-full object-cover object-center"
+                    onerror="this.onerror=null;this.src='https://placehold.co/640x800/F3ECE2/5F5852?text=hero-mural.jpg';"
+                  />
+                </div>
+              </div>
+              <p class="mt-3 text-center text-xs font-medium tracking-wide text-muted">
+                Valencia, España · Disponible en remoto
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Redacción para marca Corporativa -->
+    <section id="corporativa" class="border-b border-line/80 bg-sand/55 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Experiencia destacada</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-graphite sm:text-4xl">
+              Redacción para marca Corporativa
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted sm:text-base">
+            Proyectos donde protegí la coherencia verbal, la propuesta de valor y el estilo de comunicación para todo el ecosistema corporativo de Sybven.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Tarjeta 1: Sybven BrandVoice -->
+          <article class="editorial-card flex flex-col justify-between rounded-3xl border border-line bg-warmwhite p-7">
+            <div>
+              <span class="inline-block rounded-full bg-peach/50 px-3.5 py-1 text-xs font-semibold text-graphite">
+                Agente IA · Microsoft Copilot
+              </span>
+              <h3 class="mt-5 font-display text-2xl font-semibold leading-snug text-graphite">
+                Sybven BrandVoice
+              </h3>
+              <p class="mt-1 text-xs font-medium text-terracotta">Agente de IA hecho en Copilot</p>
+              <p class="mt-4 text-sm leading-relaxed text-muted">
+                En este proyecto, se me delegó la creación de un agente de Inteligencia Artificial en Copilot. Su objetivo era acompañar al corporativo en la creación y revisión de contenido resguardando el tono y la identidad de marca Sybven para asegurar que todas las áreas, desde las técnicas, comerciales y recursos humanos, pudieran comunicarse siempre con la identidad de marca.
+              </p>
+            </div>
+            <div class="mt-7 h-1 w-12 rounded-full bg-peach"></div>
+          </article>
+
+          <!-- Tarjeta 2: Video corporativo Sybven -->
+          <article class="editorial-card flex flex-col justify-between rounded-3xl border border-line bg-warmwhite p-7">
+            <div>
+              <span class="inline-block rounded-full bg-sage/60 px-3.5 py-1 text-xs font-semibold text-sagedark">
+                Guion corporativo · Propuesta de valor
+              </span>
+              <h3 class="mt-5 font-display text-2xl font-semibold leading-snug text-graphite">
+                Video corporativo Sybven
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-muted">
+                Redacción de impacto para mostrar los servicios y la propuesta de valor de Corporación Sybven dentro del sector tecnológico.
+              </p>
+            </div>
+            <div class="mt-7 flex flex-col gap-4">
+              <a
+                href="https://youtu.be/hfW1wTyuLc0?si=9F2CmepF-euOKJrQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-cream px-4 py-2 text-xs font-semibold text-graphite transition-all hover:border-sagedark hover:bg-sage/30"
+              >
+                <span>Ver video en YouTube</span>
+                <svg class="h-3.5 w-3.5 text-sagedark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+              <div class="h-1 w-12 rounded-full bg-sage"></div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Manual de marca Sybven -->
+          <article class="editorial-card flex flex-col justify-between rounded-3xl border border-line bg-warmwhite p-7">
+            <div>
+              <span class="inline-block rounded-full bg-sky/75 px-3.5 py-1 text-xs font-semibold text-skydark">
+                Identidad comunicativa · Estilo
+              </span>
+              <h3 class="mt-5 font-display text-2xl font-semibold leading-snug text-graphite">
+                Manual de marca Sybven
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-muted">
+                En este proyecto colaboré en la conceptualización de toda la identidad comunicativa de la marca y la revisión general de contenido, gramática y estilo de redacción del manual.
+              </p>
+            </div>
+            <div class="mt-7 flex flex-col gap-4">
+              <a
+                href="https://sybven.com/manual-identidad-corporativa-sybven/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-cream px-4 py-2 text-xs font-semibold text-graphite transition-all hover:border-skydark hover:bg-sky/35"
+              >
+                <span>Ver manual de marca</span>
+                <svg class="h-3.5 w-3.5 text-skydark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+              <div class="h-1 w-12 rounded-full bg-sky"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Diseño con IA (Rotulmax) -->
+    <section id="proyectos" class="border-b border-line/80 bg-cream py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Diseño con IA</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-graphite sm:text-4xl">
+              Rotulmax — Identidad visual y campañas generadas con IA
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              Dirección creativa, conceptualización de mensajes y producción de piezas visuales para campañas digitales, talleres y punto de venta. Haz clic en cualquier pieza para ampliarla.
+            </p>
+          </div>
+          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-sage/80 bg-sage/25 px-4 py-1.5 text-xs font-semibold text-sagedark">
+            5 piezas oficiales
+          </span>
+        </div>
+
+        <!-- Galería en cuadrícula equilibrada de 5 columnas en escritorio -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <!-- Pieza 1 -->
+          <figure class="editorial-card overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5">
+            <button
+              type="button"
+              class="lightbox-trigger photo-frame group relative block w-full overflow-hidden rounded-2xl bg-butter/60 text-left"
+              data-src="rotulmax-negocios.jpg"
+              data-caption="01 · Negocios y emprendedores — Soluciones visuales para abrir y crecer."
+            >
+              <div class="aspect-[4/5] w-full overflow-hidden">
+                <img
+                  src="rotulmax-negocios.jpg"
+                  alt="01 · Negocios y emprendedores — Soluciones visuales para abrir y crecer."
+                  class="h-full w-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2E8CF/2A2623?text=rotulmax-negocios.jpg';"
+                />
+              </div>
+              <span class="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-full bg-graphite/70 px-3 py-1 text-center text-[11px] font-medium text-cream opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                Ampliar pieza
+              </span>
+            </button>
+            <figcaption class="px-1.5 pb-1 pt-3 text-xs leading-snug text-muted">
+              <strong class="block font-semibold text-graphite">01 · Negocios y emprendedores</strong>
+              Soluciones visuales para abrir y crecer.
+            </figcaption>
+          </figure>
+
+          <!-- Pieza 2 -->
+          <figure class="editorial-card overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5">
+            <button
+              type="button"
+              class="lightbox-trigger photo-frame group relative block w-full overflow-hidden rounded-2xl bg-peach/40 text-left"
+              data-src="rotulmax-fabricacion.jpg"
+              data-caption="Fabricación propia — Diseñamos y fabricamos lo que hace destacar."
+            >
+              <div class="aspect-[4/5] w-full overflow-hidden">
+                <img
+                  src="rotulmax-fabricacion.jpg"
+                  alt="Fabricación propia — Diseñamos y fabricamos lo que hace destacar."
+                  class="h-full w-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/E8B8A2/2A2623?text=rotulmax-fabricacion.jpg';"
+                />
+              </div>
+              <span class="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-full bg-graphite/70 px-3 py-1 text-center text-[11px] font-medium text-cream opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                Ampliar pieza
+              </span>
+            </button>
+            <figcaption class="px-1.5 pb-1 pt-3 text-xs leading-snug text-muted">
+              <strong class="block font-semibold text-graphite">Fabricación propia</strong>
+              Diseñamos y fabricamos lo que hace destacar.
+            </figcaption>
+          </figure>
+
+          <!-- Pieza 3 -->
+          <figure class="editorial-card overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5">
+            <button
+              type="button"
+              class="lightbox-trigger photo-frame group relative block w-full overflow-hidden rounded-2xl bg-sage/50 text-left"
+              data-src="rotulmax-instalacion.jpg"
+              data-caption="03 · Cómo trabajamos — Del diseño a la instalación sin intermediarios."
+            >
+              <div class="aspect-[4/5] w-full overflow-hidden">
+                <img
+                  src="rotulmax-instalacion.jpg"
+                  alt="03 · Cómo trabajamos — Del diseño a la instalación sin intermediarios."
+                  class="h-full w-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/B8CCC0/2A2623?text=rotulmax-instalacion.jpg';"
+                />
+              </div>
+              <span class="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-full bg-graphite/70 px-3 py-1 text-center text-[11px] font-medium text-cream opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                Ampliar pieza
+              </span>
+            </button>
+            <figcaption class="px-1.5 pb-1 pt-3 text-xs leading-snug text-muted">
+              <strong class="block font-semibold text-graphite">03 · Cómo trabajamos</strong>
+              Del diseño a la instalación sin intermediarios.
+            </figcaption>
+          </figure>
+
+          <!-- Pieza 4 -->
+          <figure class="editorial-card overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5">
+            <button
+              type="button"
+              class="lightbox-trigger photo-frame group relative block w-full overflow-hidden rounded-2xl bg-sky/55 text-left"
+              data-src="rotulmax-mayoreo.jpg"
+              data-caption="02 · Revendedores y mayoreo — Pedidos al por mayor con respaldo de fábrica."
+            >
+              <div class="aspect-[4/5] w-full overflow-hidden">
+                <img
+                  src="rotulmax-mayoreo.jpg"
+                  alt="02 · Revendedores y mayoreo — Pedidos al por mayor con respaldo de fábrica."
+                  class="h-full w-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/C4D9DE/2A2623?text=rotulmax-mayoreo.jpg';"
+                />
+              </div>
+              <span class="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-full bg-graphite/70 px-3 py-1 text-center text-[11px] font-medium text-cream opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                Ampliar pieza
+              </span>
+            </button>
+            <figcaption class="px-1.5 pb-1 pt-3 text-xs leading-snug text-muted">
+              <strong class="block font-semibold text-graphite">02 · Revendedores y mayoreo</strong>
+              Pedidos al por mayor con respaldo de fábrica.
+            </figcaption>
+          </figure>
+
+          <!-- Pieza 5 -->
+          <figure class="editorial-card overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5">
+            <button
+              type="button"
+              class="lightbox-trigger photo-frame group relative block w-full overflow-hidden rounded-2xl bg-sand text-left"
+              data-src="rotulmax-stickers.jpg"
+              data-caption="Stickers personalizados — Pegatinas que elevan tu marca."
+            >
+              <div class="aspect-[4/5] w-full overflow-hidden">
+                <img
+                  src="rotulmax-stickers.jpg"
+                  alt="Stickers personalizados — Pegatinas que elevan tu marca."
+                  class="h-full w-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/F3ECE2/2A2623?text=rotulmax-stickers.jpg';"
+                />
+              </div>
+              <span class="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-full bg-graphite/70 px-3 py-1 text-center text-[11px] font-medium text-cream opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                Ampliar pieza
+              </span>
+            </button>
+            <figcaption class="px-1.5 pb-1 pt-3 text-xs leading-snug text-muted">
+              <strong class="block font-semibold text-graphite">Stickers personalizados</strong>
+              Pegatinas que elevan tu marca.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. Marcas con las que he trabajado en el pasado -->
+    <section class="border-b border-line/80 bg-sand/55 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Colaboraciones previas</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-graphite sm:text-4xl">
+              Marcas con las que he trabajado en el pasado
+            </h2>
+          </div>
+          <p class="max-w-sm text-sm text-muted">
+            Cuentas y proyectos donde apoyé la estrategia, la redacción y la comunicación digital.
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-3">
+          <a
+            href="https://www.instagram.com/davidsantan?knvt=YnR3Znd2NjkyaDNw"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-card group flex items-center justify-between rounded-3xl border border-line bg-warmwhite p-6"
+          >
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-terracotta">Instagram</span>
+              <span class="mt-1 block font-display text-xl font-semibold text-graphite">David Santana</span>
+            </div>
+            <svg class="h-5 w-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.instagram.com/marianfuenma?avpt=MTR2NXB0N2d1YjN3Yg=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-card group flex items-center justify-between rounded-3xl border border-line bg-warmwhite p-6"
+          >
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-sagedark">Instagram</span>
+              <span class="mt-1 block font-display text-xl font-semibold text-graphite">Marian Fuenmayor</span>
+            </div>
+            <svg class="h-5 w-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-sagedark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.instagram.com/primehomeoficial?knvt=dGl6OXE0OWFoYnc5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-card group flex items-center justify-between rounded-3xl border border-line bg-warmwhite p-6"
+          >
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-skydark">Instagram</span>
+              <span class="mt-1 block font-display text-xl font-semibold text-graphite">Prime Home</span>
+            </div>
+            <svg class="h-5 w-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-skydark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ¿Qué puedes esperar de mí? (Tablero espejo con stickers pastel) -->
+    <section class="border-b border-line/80 bg-cream py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-10 max-w-xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Forma de trabajar</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-graphite sm:text-4xl">
+            ¿Qué puedes esperar de mí?
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Algunas palabras que resumen cómo me involucro en cada equipo y proyecto.
+          </p>
+        </div>
+
+        <div class="mirror-board relative overflow-hidden rounded-[2.5rem] border border-white/80 px-6 py-14 sm:px-12 sm:py-20">
+          <!-- Reflejo sutil diagonal de cristal/espejo -->
+          <div class="mirror-sheen pointer-events-none absolute inset-0"></div>
+          <!-- Pequeños brillos decorativos -->
+          <span class="pointer-events-none absolute left-8 top-6 h-2 w-2 rounded-full bg-white/80 shadow-sm"></span>
+          <span class="pointer-events-none absolute right-10 bottom-8 h-3 w-3 rounded-full bg-white/70 shadow-sm"></span>
+
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
+            <span
+              class="sticker inline-block -rotate-3 cursor-default rounded-full border-2 border-white/90 bg-peach px-7 py-3.5 font-display text-xl font-semibold text-graphite sm:px-9 sm:py-4 sm:text-2xl"
+            >
+              Autonomía
+            </span>
+
+            <span
+              class="sticker inline-block rotate-2 cursor-default rounded-2xl border-2 border-white/90 bg-sage px-7 py-3.5 font-display text-xl font-semibold text-graphite sm:px-9 sm:py-4 sm:text-2xl"
+            >
+              Creatividad
+            </span>
+
+            <span
+              class="sticker inline-block -rotate-2 cursor-default rounded-full border-2 border-white/90 bg-sky px-7 py-3.5 font-display text-xl font-semibold text-graphite sm:px-9 sm:py-4 sm:text-2xl"
+            >
+              Liderazgo
+            </span>
+
+            <span
+              class="sticker inline-block rotate-3 cursor-default rounded-2xl border-2 border-white/90 bg-butter px-7 py-3.5 font-display text-xl font-semibold text-graphite sm:px-9 sm:py-4 sm:text-2xl"
+            >
+              Buenas conversaciones
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Frases que no usaré & Mi ejercicio personal en LinkedIn -->
+    <section id="enfoque" class="border-b border-line/80 bg-butter/55 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <!-- Manifiesto breve -->
+          <div class="rounded-[2.25rem] border border-line bg-graphite px-7 py-10 text-cream sm:px-10 sm:py-12 lg:col-span-7">
+            <p class="text-xs font-semibold uppercase tracking-widest text-peach">Manifiesto breve</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-cream sm:text-4xl">
+              Frases que no usaré para tu marca o contenido
+            </h2>
+
+            <div class="mt-7 space-y-4 border-y border-cream/15 py-7">
+              <p class="font-display text-2xl italic text-cream/65 line-through decoration-peach decoration-2 sm:text-3xl">
+                “Te llevamos al siguiente nivel”
+              </p>
+              <p class="font-display text-2xl italic text-cream/65 line-through decoration-sage decoration-2 sm:text-3xl">
+                “Somos una familia”
+              </p>
+              <p class="font-display text-2xl italic text-cream/65 line-through decoration-sky decoration-2 sm:text-3xl">
+                “Más que X somos experiencia”
+              </p>
+            </div>
+
+            <p class="mt-7 text-base leading-relaxed text-cream/90">
+              Y no las usaré porque me dedicaré a conocer cómo hablas y lo convertiré en contenido que solo se parece a ti.
+            </p>
+          </div>
+
+          <!-- Mi ejercicio personal en LinkedIn -->
+          <div class="flex flex-col justify-between rounded-[2.25rem] border border-line bg-warmwhite px-7 py-10 sm:px-10 sm:py-12 lg:col-span-5">
+            <div>
+              <span class="inline-block rounded-full bg-sky/75 px-3.5 py-1 text-xs font-semibold text-skydark">
+                LinkedIn
+              </span>
+              <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight text-graphite">
+                Mi ejercicio personal en LinkedIn
+              </h2>
+              <p class="mt-4 text-base leading-relaxed text-muted">
+                Creo contenido en LinkedIn y es un espacio donde disfruto hablar de marketing, comunicaciones y aprendizajes que tengo en mi quehacer laboral.
+              </p>
+            </div>
+
+            <div class="mt-8">
+              <a
+                href="https://www.linkedin.com/in/crisleidyospino?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-warmwhite transition-all hover:bg-terracottadark"
+              >
+                <span>Conectemos en LinkedIn</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Galería personal "Un poco de mí" -->
+    <section id="sobre-mi" class="border-b border-line/80 bg-sand/50 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-12 max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Un poco de mí</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-graphite sm:text-4xl">
+            Entre Valencia, libros <span class="italic font-normal text-terracotta">y buenas ideas.</span>
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            Actualmente vivo en Valencia, España pero puedo trabajar remoto para todo el mundo 🌎
+          </p>
+        </div>
+
+        <!-- Mosaico editorial / scrapbook -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="photo-frame overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5">
+            <div class="aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
+              <img
+                src="valencia-parque.jpg"
+                alt="Palau de les Arts y parque soleado en Valencia"
+                class="h-full w-full object-cover"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/C4D9DE/2A2623?text=valencia-parque.jpg';"
+              />
+            </div>
+            <figcaption class="px-2 pb-1 pt-3 text-xs font-medium text-muted">
+              Mañanas de sol en Valencia
+            </figcaption>
+          </figure>
+
+          <figure class="photo-frame overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5 sm:translate-y-4">
+            <div class="aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
+              <img
+                src="valencia-atardecer.jpg"
+                alt="Atardecer dorado en las calles de Valencia con palmeras y paso de peatones"
+                class="h-full w-full object-cover"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/F2E8CF/2A2623?text=valencia-atardecer.jpg';"
+              />
+            </div>
+            <figcaption class="px-2 pb-1 pt-3 text-xs font-medium text-muted">
+              Atardeceres en Valencia
+            </figcaption>
+          </figure>
+
+          <figure class="photo-frame overflow-hidden rounded-3xl border border-line bg-warmwhite p-2.5">
+            <div class="aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
+              <img
+                src="valencia-libreria.jpg"
+                alt="Crisleidy explorando libros en una librería acogedora"
+                class="h-full w-full object-cover"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/B8CCC0/2A2623?text=valencia-libreria.jpg';"
+              />
+            </div>
+            <figcaption class="px-2 pb-1 pt-3 text-xs font-medium text-muted">
+              Siempre buscando qué leer
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer / Contacto -->
+  <footer id="contacto" class="bg-cream py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="flex flex-col justify-between gap-10 border-b border-line pb-14 md:flex-row md:items-end">
+        <div class="max-w-xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Contacto</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-graphite sm:text-4xl">
+            ¿Hablamos de tu marca o de tu próximo proyecto?
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-muted">
+            Escríbeme directamente y lo conversamos con calma.
+          <div class="mt-2 flex flex-wrap items-center gap-3 md:justify-end">
+            <a
+              href="https://www.linkedin.com/in/crisleidyospino?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-line bg-warmwhite px-5 py-2.5 text-xs font-semibold text-graphite transition-all hover:border-skydark hover:bg-sky/35"
+            >
+              <span>LinkedIn</span>
+              <svg class="h-3.5 w-3.5 text-skydark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+            <button
+              id="copyEmailBtn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-full border border-line bg-warmwhite px-5 py-2.5 text-xs font-semibold text-graphite transition-all hover:border-terracotta hover:bg-peach/25"
+            >
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Copiar correo
+            </button>
+            <span id="copyFeedback" class="hidden rounded-full bg-sage/55 px-3 py-1.5 text-xs font-semibold text-sagedark">
+              ¡Correo copiado!
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col justify-between gap-2 text-xs text-muted sm:flex-row">
+        <p>© 2026 Crisleidy Ospino · Valencia, España</p>
+        <p>Comunicación estratégica, contenidos e IA aplicada</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal para ampliar piezas de Rotulmax -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/75 p-4 backdrop-blur-sm sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Vista ampliada de imagen"
+  >
+    <div class="lightbox-panel relative max-w-2xl overflow-hidden rounded-3xl border border-warmwhite/20 bg-warmwhite p-3 shadow-2xl">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="absolute right-5 top-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-warmwhite/90 text-graphite shadow-md transition-colors hover:bg-terracotta hover:text-warmwhite"
+        aria-label="Cerrar imagen"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[76vh] w-full rounded-2xl object-contain bg-sand" />
+      <p id="lightboxCaption" class="px-3 pb-2 pt-3 text-center text-xs font-medium text-muted sm:text-sm"></p>
+    </div>
+  </div>
+
+  <script>
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Lightbox para la galería de Rotulmax
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+    document.querySelectorAll('.lightbox-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.dataset.src;
+        const caption = trigger.dataset.caption || '';
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // Copiar correo al portapapeles
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const email = 'crisleidyo@gmail.com';
+
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyFeedback.classList.remove('hidden');
+        setTimeout(() => copyFeedback.classList.add('hidden'), 2600);
+      } catch (err) {
+        console.error('Error al copiar correo:', err);
+      }
+      document.body.removeChild(tempInput);
+    });
+  </script>
+</body>
+</html>
